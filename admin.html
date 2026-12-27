@@ -10,11 +10,44 @@ input{flex:1;min-width:150px}button{cursor:pointer;font-weight:bold}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #22324f}
 .on{background:#123b3b;color:#6ff0d7}.off{background:#3a1620;color:#ff8a8a}
 .row button{min-width:110px}
+#add{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border-bottom:4px solid #5944c6}
+#add input,#add select{min-width:0;width:100%;box-sizing:border-box;background:#0b1424;color:#fff;border:1px solid #34486b;border-radius:8px;padding:10px;font:inherit}
+#add .full{grid-column:1/-1}
+.acts{display:flex;gap:6px}.row .del{min-width:0;background:#7a1f2b}
 </style></head><body>
-<header><input id="q" placeholder="ابحث عن لعبة"><button id="save">تحميل games.json</button><span id="info"></span></header>
+<header><input id="q" placeholder="ابحث عن لعبة"><button id="save">نشر في الموقع</button><input id="token" type="password" placeholder="الصق GitHub token" autocomplete="off"><button id="login">دخول</button><button id="logout">خروج</button><span id="info"></span></header>
+<form id="add">
+<input id="name" class="full" placeholder="اسم اللعبة" required>
+<label class="full">صورة اللعبة <input id="img" type="file" accept="image/*" required></label>
+<select id="plat"><option>PS4</option><option>PS5</option><option value="PS4 / PS5">PS4 و PS5</option></select>
+<select id="arabic"><option value="لا">بدون عربية</option><option value="نعم (ترجمة)">ترجمة عربية</option><option value="نعم (دبلجة وترجمة)">دبلجة وترجمة</option></select>
+<input id="size" type="number" min="0" step="any" placeholder="المساحة GB" required>
+<input id="genre" list="genres" placeholder="التصنيف" required><datalist id="genres"></datalist>
+<input id="p4" type="number" min="0" value="250" title="سعر PS4" placeholder="سعر PS4">
+<input id="p5" type="number" min="0" value="500" title="سعر PS5" placeholder="سعر PS5">
+<button class="full">+ زيد اللعبة</button>
+</form>
 <main id="list">جاري التحميل...</main>
 <script>
-let games=[],changed=false;
+let games=[],changed=false,sha='',token='';
+const images=new Map(),API='https://api.github.com/repos/etechgames/27/contents/';
+try{token=localStorage.getItem('gh_token')||''}catch(e){}
+async function gh(path,opt={}){
+  const r=await fetch(API+encodeURIComponent(path)+(opt.method?'':'?ref=main&t='+Date.now()),{...opt,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+  if(!r.ok)throw Object.assign(new Error('GitHub '+r.status),{status:r.status});
+  return r.json();
+}
+const b64=blob=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result.split(',')[1]);f.onerror=no;f.readAsDataURL(blob)});
+const put=(path,content,old)=>gh(path,{method:'PUT',body:JSON.stringify({message:'تحديث '+path,content,branch:'main',sha:old})});
+async function load(){
+  loaded=false;list.textContent='جاري التحميل...';
+  if(!token){list.textContent='الصق التوكن وورك دخول';return}
+  try{
+    const f=await gh('games.json');
+    games=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));
+    sha=f.sha;loaded=true;changed=false;images.clear();render();genres();
+  }catch(e){list.textContent='تعذر الدخول، تأكد من التوكن ('+e.message+')'}
+}
 const list=document.getElementById('list'),q=document.getElementById('q');
 function render(){
   list.textContent='';
@@ -26,18 +59,57 @@ function render(){
     b.className=g.available===false?'off':'on';
     b.textContent=g.available===false?'غير متوفرة':'متوفرة';
     b.onclick=()=>{g.available=g.available===false;changed=true;render()};
-    row.append(n,b);list.append(row);
+    const d=document.createElement('button');d.className='del';d.textContent='حذف';
+    d.onclick=()=>{if(confirm('تحذف '+g.name+'؟')){games=games.filter(x=>x!==g);changed=true;render()}};
+    const acts=document.createElement('div');acts.className='acts';acts.append(b,d);
+    row.append(n,acts);list.append(row);
   });
   document.getElementById('info').textContent='غير متوفرة: '+games.filter(g=>g.available===false).length;
 }
 q.oninput=render;
-document.getElementById('save').onclick=()=>{
-  if(!games.length)return;
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(games,null,2)],{type:'application/json'}));
-  a.download='games.json';a.click();changed=false;
+const $=id=>document.getElementById(id);
+let loaded=false;
+function prices(){$('p4').hidden=!$('plat').value.includes('PS4');$('p5').hidden=!$('plat').value.includes('PS5')}
+$('plat').onchange=prices;prices();
+function genres(){$('genres').replaceChildren(...[...new Set(games.map(g=>g.genre).filter(Boolean))].map(x=>new Option(x)))}
+$('add').onsubmit=e=>{
+  e.preventDefault();
+  if(!loaded)return alert('قائمة الألعاب ما تحملتش');
+  const name=$('name').value.trim(),image=$('img').files[0].name,plat=$('plat').value;
+  if(/[#?%]/.test(image))return alert('بدل اسم الصورة: نحي # ؟ %');
+  if(games.some(g=>g.name.toLowerCase()===name.toLowerCase()&&g.platform===plat))return alert('اللعبة كاينة من قبل');
+  const g={id:Math.max(0,...games.map(x=>x.id))+1,name,platform:plat,size:$('size').value,genre:$('genre').value.trim(),arabic:$('arabic').value,year:'',notes:'',image};
+  if(plat.includes('PS4'))g.pricePS4=Number($('p4').value);
+  if(plat.includes('PS5'))g.pricePS5=Number($('p5').value);
+  g.price=g.pricePS4??g.pricePS5;
+  images.set(image,$('img').files[0]);games.unshift(g);changed=true;e.target.reset();prices();q.value='';render();genres();
+  alert('تزادت. ورك "نشر في الموقع" باش تبان للزبائن');
+};
+document.getElementById('save').onclick=async e=>{
+  if(!loaded)return alert('ادخل بالتوكن أولا');
+  if(!changed)return alert('ما كاين حتى تغيير');
+  const btn=e.target;btn.disabled=true;btn.textContent='جاري النشر...';
+  try{
+    for(const [name,file] of images){
+      let old;
+      try{old=(await gh(name)).sha}catch(err){if(err.status!==404)throw err}
+      await put(name,await b64(file),old);
+    }
+    const r=await put('games.json',await b64(new Blob([JSON.stringify(games,null,2)])),sha);
+    sha=r.content.sha;changed=false;images.clear();
+    alert('تم النشر. الموقع يتحدث بعد دقيقة ولا زوج');
+  }catch(err){
+    alert(err.status===409?'القائمة تبدلت من بلاصة أخرى. حدث الصفحة وعاود':'فشل النشر ('+err.message+')');
+  }
+  btn.disabled=false;btn.textContent='نشر في الموقع';
 };
 window.onbeforeunload=e=>{if(changed)e.preventDefault()};
-fetch('games.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{games=d;render()})
-.catch(()=>list.textContent='تعذر قراءة games.json. افتح الصفحة من الموقع، ماشي من الملف مباشرة.');
+document.getElementById('login').onclick=()=>{
+  const v=document.getElementById('token').value.trim();
+  if(!v)return;
+  token=v;try{localStorage.setItem('gh_token',v)}catch(e){}
+  document.getElementById('token').value='';load();
+};
+document.getElementById('logout').onclick=()=>{try{localStorage.removeItem('gh_token')}catch(e){}changed=false;location.reload()};
+load();
 </script></body></html>

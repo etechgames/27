@@ -13,7 +13,7 @@ input{flex:1;min-width:150px}button{cursor:pointer;font-weight:bold}
 #add{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border-bottom:4px solid #5944c6}
 #add input,#add select{min-width:0;width:100%;box-sizing:border-box;background:#0b1424;color:#fff;border:1px solid #34486b;border-radius:8px;padding:10px;font:inherit}
 #add .full{grid-column:1/-1}
-.acts{display:flex;gap:6px}.row .del{min-width:0;background:#7a1f2b}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.row .del{min-width:0;background:#7a1f2b}
 </style></head><body>
 <header><input id="q" placeholder="ابحث عن لعبة"><button id="save">نشر في الموقع</button><input id="token" type="password" placeholder="الصق GitHub token" autocomplete="off"><button id="login">دخول</button><button id="logout">خروج</button><span id="info"></span></header>
 <form id="add">
@@ -52,7 +52,7 @@ const list=document.getElementById('list'),q=document.getElementById('q');
 function render(){
   list.textContent='';
   const s=q.value.trim().toLowerCase();
-  games.filter(g=>g.name.toLowerCase().includes(s)).forEach(g=>{
+  games.filter(g=>g.name.toLowerCase().includes(s)).sort((a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base',numeric:true})).forEach(g=>{
     const row=document.createElement('div');row.className='row';
     const n=document.createElement('span');n.textContent=g.name+' ('+g.platform+')';
     const b=document.createElement('button');
@@ -61,7 +61,20 @@ function render(){
     b.onclick=()=>{g.available=g.available===false;changed=true;render()};
     const d=document.createElement('button');d.className='del';d.textContent='حذف';
     d.onclick=()=>{if(confirm('تحذف '+g.name+'؟')){games=games.filter(x=>x!==g);changed=true;render()}};
-    const acts=document.createElement('div');acts.className='acts';acts.append(b,d);
+    const acts=document.createElement('div');acts.className='acts';const p=document.createElement('button');p.className='del';p.style.background='#5944c6';
+    p.textContent='السعر: '+['pricePS4','pricePS5'].filter(k=>g[k]!=null).map(k=>g[k]).join(' / ');
+    p.onclick=()=>{
+      let keys=['pricePS4','pricePS5'].filter(k=>g[k]!=null);
+      if(!keys.length)keys=[g.platform==='PS5'?'pricePS5':'pricePS4'];
+      for(const k of keys){
+        const v=prompt('سعر '+k.slice(5)+' لـ '+g.name,g[k]??g.price);
+        if(v===null)break;
+        if(v.trim()===''||!(Number(v)>=0)){alert('اكتب رقم صحيح');break}
+        g[k]=Number(v);g.price=g.pricePS4??g.pricePS5;changed=true;
+      }
+      render();
+    };
+    acts.append(p,b,d);
     row.append(n,acts);list.append(row);
   });
   document.getElementById('info').textContent='غير متوفرة: '+games.filter(g=>g.available===false).length;

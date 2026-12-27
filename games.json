@@ -999,5 +999,70 @@
     "price": 250,
     "image": "Bloodborne.jpg",
     "pricePS4": 250
+  },
+  {
+    "id": 78,
+    "name": "A Plague Tale Requiem",
+    "platform": "PS5",
+    "size": "44",
+    "genre": "أكشن / مغامرة",
+    "arabic": "لا",
+    "year": "",
+    "notes": "",
+    "price": 500,
+    "image": "A Plague Tale Requiem.webp",
+    "pricePS5": 500
+  },
+  {
+    "id": 79,
+    "name": "Bloodborne",
+    "platform": "PS4",
+    "size": "30",
+    "genre": "أكشن / مغامرة",
+    "arabic": "لا",
+    "year": "",
+    "notes": "",
+    "price": 250,
+    "image": "Bloodborne.jpg",
+    "pricePS4": 250
+  },
+  {
+    "id": 80,
+    "name": "Bloodborne",
+    "platform": "PS4",
+    "size": "30",
+    "genre": "أكشن / مغامرة",
+    "arabic": "لا",
+    "year": "",
+    "notes": "",
+    "price": 250,
+    "image": "Bloodborne.jpg",
+    "pricePS4": 250
+  },
+  {
+    "id": 81,
+    "name": "Bloodborne",
+    "platform": "PS4",
+    "size": "30",
+    "genre": "أكشن / مغامرة",
+    "arabic": "لا",
+    "year": "",
+    "notes": "",
+    "price": 250,
+    "image": "Bloodborne.jpg",
+    "pricePS4": 250
+  },
+  {
+    "id": 82,
+    "name": "Bloodborne",
+    "platform": "PS4",
+    "size": "30",
+    "genre": "أكشن / مغامرة",
+    "arabic": "لا",
+    "year": "",
+    "notes": "",
+    "price": 250,
+    "image": "Bloodborne.jpg",
+    "pricePS4": 250
   }
 ]

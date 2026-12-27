@@ -1,5 +1,57 @@
 [
   {
+    "id": 88,
+    "name": "Hitman 3",
+    "platform": "PS4",
+    "size": "70",
+    "genre": "أكشن",
+    "arabic": "لا",
+    "year": "",
+    "notes": "",
+    "image": "Resident Evil Village Gold Edition.webp",
+    "pricePS4": 250,
+    "price": 250
+  },
+  {
+    "id": 87,
+    "name": "Call of Duty Black Ops Cold War",
+    "platform": "PS4",
+    "size": "100",
+    "genre": "تصويب",
+    "arabic": "لا",
+    "year": "",
+    "notes": "",
+    "image": "Call of Duty Black Ops Cold War.webp",
+    "pricePS4": 250,
+    "price": 250
+  },
+  {
+    "id": 86,
+    "name": "Unravel Two",
+    "platform": "PS4",
+    "size": "4",
+    "genre": "مغامرة / تعاوني",
+    "arabic": "لا",
+    "year": "",
+    "notes": "",
+    "image": "Unravel Two.webp",
+    "pricePS4": 250,
+    "price": 250
+  },
+  {
+    "id": 85,
+    "name": "SnowRunner",
+    "platform": "PS4",
+    "size": "22",
+    "genre": "مغامرة",
+    "arabic": "لا",
+    "year": "",
+    "notes": "",
+    "image": "SnowRunner.webp",
+    "pricePS4": 250,
+    "price": 250
+  },
+  {
     "id": 84,
     "name": "Red Dead Redemption",
     "platform": "PS4",

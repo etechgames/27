@@ -1,5 +1,18 @@
 [
   {
+    "id": 84,
+    "name": "Red Dead Redemption",
+    "platform": "PS4",
+    "size": "10",
+    "genre": "عالم مفتوح / أكشن",
+    "arabic": "لا",
+    "year": "",
+    "notes": "",
+    "image": "Red Dead Redemption.webp",
+    "pricePS4": 250,
+    "price": 250
+  },
+  {
     "id": 83,
     "name": "Blur",
     "platform": "PS4",

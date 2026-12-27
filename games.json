@@ -1,5 +1,18 @@
 [
   {
+    "id": 83,
+    "name": "Blur",
+    "platform": "PS4",
+    "size": "5",
+    "genre": "سباق",
+    "arabic": "لا",
+    "year": "",
+    "notes": "",
+    "image": "blur.webp",
+    "pricePS4": 250,
+    "price": 250
+  },
+  {
     "id": 1,
     "name": "A Way Out",
     "platform": "PS4",
@@ -127,7 +140,8 @@
     "notes": "",
     "price": 250,
     "image": "Call of Duty Black Ops 6.jpg",
-    "pricePS4": 250
+    "pricePS4": 250,
+    "available": true
   },
   {
     "id": 11,

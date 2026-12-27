@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>التحكم في توفر الألعاب</title>
+<style>
+body{margin:0;background:#0b1424;color:#fff;font-family:Tahoma,Arial,sans-serif}
+header{position:sticky;top:0;background:#132038;padding:12px;display:flex;flex-wrap:wrap;gap:8px}
+input,button{font:inherit;border-radius:8px;border:1px solid #34486b;padding:10px;background:#0b1424;color:#fff}
+input{flex:1;min-width:150px}button{cursor:pointer;font-weight:bold}
+#save{background:#5944c6}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #22324f}
+.on{background:#123b3b;color:#6ff0d7}.off{background:#3a1620;color:#ff8a8a}
+.row button{min-width:110px}
+</style></head><body>
+<header><input id="q" placeholder="ابحث عن لعبة"><button id="save">تحميل games.json</button><span id="info"></span></header>
+<main id="list">جاري التحميل...</main>
+<script>
+let games=[],changed=false;
+const list=document.getElementById('list'),q=document.getElementById('q');
+function render(){
+  list.textContent='';
+  const s=q.value.trim().toLowerCase();
+  games.filter(g=>g.name.toLowerCase().includes(s)).forEach(g=>{
+    const row=document.createElement('div');row.className='row';
+    const n=document.createElement('span');n.textContent=g.name+' ('+g.platform+')';
+    const b=document.createElement('button');
+    b.className=g.available===false?'off':'on';
+    b.textContent=g.available===false?'غير متوفرة':'متوفرة';
+    b.onclick=()=>{g.available=g.available===false;changed=true;render()};
+    row.append(n,b);list.append(row);
+  });
+  document.getElementById('info').textContent='غير متوفرة: '+games.filter(g=>g.available===false).length;
+}
+q.oninput=render;
+document.getElementById('save').onclick=()=>{
+  if(!games.length)return;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(games,null,2)],{type:'application/json'}));
+  a.download='games.json';a.click();changed=false;
+};
+window.onbeforeunload=e=>{if(changed)e.preventDefault()};
+fetch('games.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{games=d;render()})
+.catch(()=>list.textContent='تعذر قراءة games.json. افتح الصفحة من الموقع، ماشي من الملف مباشرة.');
+</script></body></html>

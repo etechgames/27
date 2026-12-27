@@ -10,7 +10,8 @@
     "notes": "",
     "image": "blur.webp",
     "pricePS4": 250,
-    "price": 250
+    "price": 250,
+    "available": false
   },
   {
     "id": 1,

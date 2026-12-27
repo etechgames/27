@@ -10,7 +10,8 @@
     "notes": "",
     "image": "Resident Evil Village Gold Edition.webp",
     "pricePS4": 250,
-    "price": 250
+    "price": 250,
+    "available": false
   },
   {
     "id": 87,
@@ -23,7 +24,8 @@
     "notes": "",
     "image": "Call of Duty Black Ops Cold War.webp",
     "pricePS4": 250,
-    "price": 250
+    "price": 250,
+    "available": false
   },
   {
     "id": 86,
@@ -36,7 +38,8 @@
     "notes": "",
     "image": "Unravel Two.webp",
     "pricePS4": 250,
-    "price": 250
+    "price": 250,
+    "available": false
   },
   {
     "id": 85,
@@ -49,7 +52,8 @@
     "notes": "",
     "image": "SnowRunner.webp",
     "pricePS4": 250,
-    "price": 250
+    "price": 250,
+    "available": false
   },
   {
     "id": 84,
@@ -62,7 +66,8 @@
     "notes": "",
     "image": "Red Dead Redemption.webp",
     "pricePS4": 250,
-    "price": 250
+    "price": 250,
+    "available": false
   },
   {
     "id": 83,
@@ -740,7 +745,8 @@
     "notes": "",
     "price": 250,
     "image": "Rise of the Tomb Raider 20 Year Celebration.jpg",
-    "pricePS4": 250
+    "pricePS4": 250,
+    "available": false
   },
   {
     "id": 52,

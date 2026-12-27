@@ -1012,5 +1012,57 @@
     "price": 500,
     "image": "A Plague Tale Requiem.webp",
     "pricePS5": 500
+  },
+  {
+    "id": 79,
+    "name": "Rise of The Ronin",
+    "platform": "PS5",
+    "size": "96",
+    "genre": "أكشن / مغامرة",
+    "arabic": "لا",
+    "year": "",
+    "notes": "",
+    "price": 500,
+    "image": "Rise of The Ronin.webp",
+    "pricePS5": 500
+  },
+  {
+    "id": 80,
+    "name": "Assassin's Creed Shadows",
+    "platform": "PS5",
+    "size": "144",
+    "genre": "أكشن / مغامرة",
+    "arabic": "نعم (دبلجة وترجمة)",
+    "year": "",
+    "notes": "",
+    "price": 500,
+    "image": "Assassin's Creed Shadows.webp",
+    "pricePS5": 500
+  },
+  {
+    "id": 81,
+    "name": "Marvels Spider Man 2 Deluxe Edition",
+    "platform": "PS5",
+    "size": "107",
+    "genre": "أكشن",
+    "arabic": "لا",
+    "year": "",
+    "notes": "",
+    "price": 500,
+    "image": "Marvels Spider Man 2 Deluxe Edition.webp",
+    "pricePS5": 500
+  },
+  {
+    "id": 82,
+    "name": "Black Myth Wukong",
+    "platform": "PS5",
+    "size": "100",
+    "genre": "أكشن / RPG",
+    "arabic": "لا",
+    "year": "",
+    "notes": "",
+    "price": 500,
+    "image": "Black Myth Wukong.webp",
+    "pricePS5": 500
   }
 ]

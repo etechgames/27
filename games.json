@@ -10,7 +10,8 @@
     "notes": "",
     "image": "Hitman 3.webp",
     "pricePS4": 250,
-    "price": 250
+    "price": 250,
+    "available": false
   },
   {
     "id": 87,

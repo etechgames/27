@@ -1,5 +1,19 @@
 [
   {
+    "id": 98,
+    "name": "Star Wars Jedi Survivor",
+    "platform": "PS4",
+    "size": "55",
+    "genre": "أكشن",
+    "arabic": "لا",
+    "year": "",
+    "notes": "",
+    "image": "1798418708748-Star Wars Jedi Survivor.webp",
+    "pricePS4": 250,
+    "price": 250,
+    "available": false
+  },
+  {
     "id": 97,
     "name": "Call of Duty Vanguard",
     "platform": "PS4",

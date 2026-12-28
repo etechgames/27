@@ -10,7 +10,8 @@
     "notes": "",
     "image": "Watch Dogs 2 Gold Edition.webp",
     "pricePS4": 250,
-    "price": 250
+    "price": 250,
+    "available": false
   },
   {
     "id": 92,
@@ -23,7 +24,8 @@
     "notes": "",
     "image": "Battlefield V.webp",
     "pricePS4": 250,
-    "price": 250
+    "price": 250,
+    "available": false
   },
   {
     "id": 91,
@@ -36,7 +38,8 @@
     "notes": "",
     "image": "Batman Arkham Knight Premium Edition.webp",
     "pricePS4": 250,
-    "price": 250
+    "price": 250,
+    "available": false
   },
   {
     "id": 90,
@@ -49,7 +52,8 @@
     "notes": "",
     "image": "Elden Ring Shadow of The Erdtree.webp",
     "pricePS4": 250,
-    "price": 250
+    "price": 250,
+    "available": false
   },
   {
     "id": 89,
@@ -62,7 +66,8 @@
     "notes": "",
     "image": "69454c3e15006.jpg",
     "pricePS4": 250,
-    "price": 250
+    "price": 250,
+    "available": false
   },
   {
     "id": 88,

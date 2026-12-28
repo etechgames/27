@@ -25,6 +25,7 @@ input{flex:1;min-width:150px}button{cursor:pointer;font-weight:bold}
 <input id="genre" list="genres" placeholder="التصنيف" required><datalist id="genres"></datalist>
 <input id="p4" type="number" min="0" value="250" title="سعر PS4" placeholder="سعر PS4">
 <input id="p5" type="number" min="0" value="500" title="سعر PS5" placeholder="سعر PS5">
+<select id="avail" class="full"><option value="1">متوفرة</option><option value="0">غير متوفرة</option></select>
 <button class="full">+ زيد اللعبة</button>
 </form>
 <main id="list">جاري التحميل...</main>
@@ -74,7 +75,17 @@ function render(){
       }
       render();
     };
-    acts.append(p,b,d);
+    const im=document.createElement('button');im.className='del';im.style.background='#1d6f66';im.textContent='الصورة';
+    im.onclick=()=>{
+      const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+      inp.onchange=()=>{
+        const f=inp.files[0];if(!f)return;
+        images.delete(g.image);g.image=newName(f);images.set(g.image,f);changed=true;render();
+        alert('تبدلت الصورة. ورك "نشر في الموقع"');
+      };
+      inp.click();
+    };
+    acts.append(im,p,b,d);
     row.append(n,acts);list.append(row);
   });
   document.getElementById('info').textContent='غير متوفرة: '+games.filter(g=>g.available===false).length;
@@ -84,17 +95,19 @@ const $=id=>document.getElementById(id);
 let loaded=false;
 function prices(){$('p4').hidden=!$('plat').value.includes('PS4');$('p5').hidden=!$('plat').value.includes('PS5')}
 $('plat').onchange=prices;prices();
+const newName=f=>Date.now()+'-'+f.name.replace(/[#?%\\/]/g,'');
 function genres(){$('genres').replaceChildren(...[...new Set(games.map(g=>g.genre).filter(Boolean))].map(x=>new Option(x)))}
 $('add').onsubmit=e=>{
   e.preventDefault();
   if(!loaded)return alert('قائمة الألعاب ما تحملتش');
-  const name=$('name').value.trim(),image=$('img').files[0].name,plat=$('plat').value;
-  if(/[#?%]/.test(image))return alert('بدل اسم الصورة: نحي # ؟ %');
+  const name=$('name').value.trim(),image=newName($('img').files[0]),plat=$('plat').value;
+  
   if(games.some(g=>g.name.toLowerCase()===name.toLowerCase()&&g.platform===plat))return alert('اللعبة كاينة من قبل');
   const g={id:Math.max(0,...games.map(x=>x.id))+1,name,platform:plat,size:$('size').value,genre:$('genre').value.trim(),arabic:$('arabic').value,year:'',notes:'',image};
   if(plat.includes('PS4'))g.pricePS4=Number($('p4').value);
   if(plat.includes('PS5'))g.pricePS5=Number($('p5').value);
   g.price=g.pricePS4??g.pricePS5;
+  if($('avail').value==='0')g.available=false;
   images.set(image,$('img').files[0]);games.unshift(g);changed=true;e.target.reset();prices();q.value='';render();genres();
   alert('تزادت. ورك "نشر في الموقع" باش تبان للزبائن');
 };

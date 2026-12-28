@@ -14,18 +14,26 @@ input{flex:1;min-width:150px}button{cursor:pointer;font-weight:bold}
 #add input,#add select{min-width:0;width:100%;box-sizing:border-box;background:#0b1424;color:#fff;border:1px solid #34486b;border-radius:8px;padding:10px;font:inherit}
 #add .full{grid-column:1/-1}
 .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.row .del{min-width:0;background:#7a1f2b}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+#add .checks label{display:flex;align-items:center;gap:6px;border:1px solid #34486b;border-radius:8px;padding:8px 10px;cursor:pointer}
+#add .checks input{width:20px;height:20px;accent-color:#35e5d2}
+.pic{display:flex;align-items:center;gap:6px;min-width:0}
 </style></head><body>
 <header><input id="q" placeholder="ابحث عن لعبة"><button id="save">نشر في الموقع</button><input id="token" type="password" placeholder="الصق GitHub token" autocomplete="off"><button id="login">دخول</button><button id="logout">خروج</button><span id="info"></span></header>
 <form id="add">
-<input id="name" class="full" placeholder="اسم اللعبة" required>
-<label class="full">صورة اللعبة <input id="img" type="file" accept="image/*" required></label>
-<select id="plat"><option>PS4</option><option>PS5</option><option value="PS4 / PS5">PS4 و PS5</option></select>
-<select id="arabic"><option value="لا">بدون عربية</option><option value="نعم (ترجمة)">ترجمة عربية</option><option value="نعم (دبلجة وترجمة)">دبلجة وترجمة</option></select>
+<input id="name" placeholder="اسم اللعبة" required>
+<label class="pic">الصورة <input id="img" type="file" accept="image/*" required></label>
+<div class="full checks">
+<label><input type="checkbox" id="avail" checked> متوفرة</label>
+<label><input type="checkbox" id="has4" checked> PS4</label>
+<label><input type="checkbox" id="has5"> PS5</label>
+<label><input type="checkbox" id="tr"> ترجمة عربية</label>
+<label><input type="checkbox" id="dub"> دبلجة عربية</label>
+</div>
 <input id="size" type="number" min="0" step="any" placeholder="المساحة GB" required>
 <input id="genre" list="genres" placeholder="التصنيف" required><datalist id="genres"></datalist>
 <input id="p4" type="number" min="0" value="250" title="سعر PS4" placeholder="سعر PS4">
 <input id="p5" type="number" min="0" value="500" title="سعر PS5" placeholder="سعر PS5">
-<select id="avail" class="full"><option value="1">متوفرة</option><option value="0">غير متوفرة</option></select>
 <button class="full">+ زيد اللعبة</button>
 </form>
 <main id="list">جاري التحميل...</main>
@@ -93,21 +101,22 @@ function render(){
 q.oninput=render;
 const $=id=>document.getElementById(id);
 let loaded=false;
-function prices(){$('p4').hidden=!$('plat').value.includes('PS4');$('p5').hidden=!$('plat').value.includes('PS5')}
-$('plat').onchange=prices;prices();
+function prices(){$('p4').hidden=!$('has4').checked;$('p5').hidden=!$('has5').checked}
+$('has4').onchange=$('has5').onchange=prices;prices();
 const newName=f=>Date.now()+'-'+f.name.replace(/[#?%\\/]/g,'');
 function genres(){$('genres').replaceChildren(...[...new Set(games.map(g=>g.genre).filter(Boolean))].map(x=>new Option(x)))}
 $('add').onsubmit=e=>{
   e.preventDefault();
   if(!loaded)return alert('قائمة الألعاب ما تحملتش');
-  const name=$('name').value.trim(),image=newName($('img').files[0]),plat=$('plat').value;
+  const name=$('name').value.trim(),image=newName($('img').files[0]),plat=[$('has4').checked&&'PS4',$('has5').checked&&'PS5'].filter(Boolean).join(' / ');
+  if(!plat)return alert('خير PS4 ولا PS5');
   
   if(games.some(g=>g.name.toLowerCase()===name.toLowerCase()&&g.platform===plat))return alert('اللعبة كاينة من قبل');
-  const g={id:Math.max(0,...games.map(x=>x.id))+1,name,platform:plat,size:$('size').value,genre:$('genre').value.trim(),arabic:$('arabic').value,year:'',notes:'',image};
+  const g={id:Math.max(0,...games.map(x=>x.id))+1,name,platform:plat,size:$('size').value,genre:$('genre').value.trim(),arabic:$('dub').checked?($('tr').checked?'نعم (دبلجة وترجمة)':'نعم (دبلجة)'):$('tr').checked?'نعم (ترجمة)':'لا',year:'',notes:'',image};
   if(plat.includes('PS4'))g.pricePS4=Number($('p4').value);
   if(plat.includes('PS5'))g.pricePS5=Number($('p5').value);
   g.price=g.pricePS4??g.pricePS5;
-  if($('avail').value==='0')g.available=false;
+  if(!$('avail').checked)g.available=false;
   images.set(image,$('img').files[0]);games.unshift(g);changed=true;e.target.reset();prices();q.value='';render();genres();
   alert('تزادت. ورك "نشر في الموقع" باش تبان للزبائن');
 };

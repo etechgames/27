@@ -220,7 +220,7 @@
     "image": "blur.webp",
     "pricePS4": 250,
     "price": 250,
-    "available": false
+    "available": true
   },
   {
     "id": 1,

@@ -1213,7 +1213,8 @@
     "notes": "",
     "price": 500,
     "image": "Split Fiction.jpg",
-    "pricePS5": 500
+    "pricePS5": 500,
+    "available": false
   },
   {
     "id": 77,
